@@ -2,9 +2,13 @@ from django.shortcuts import render, redirect
 from .models import *
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.contrib.auth import authenticate
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
 
 
 # Create your views here.
+@login_required(login_url="/login/")
 def recipes(request):
     if request.method == "POST":
         # bringing frontend value to backend
@@ -63,8 +67,30 @@ def update_recipe(request, id):
     return render(request, "update_recipe.html", context)
 
 
-def login(request):
-    return render(request, "login.html")
+def login_page(request):
+    if request.method == "POST":
+        data = request.POST
+        username = data.get("username")
+        password = data.get("password")
+
+        if not User.objects.filter(username=username).exists():
+            messages.error(request, "Invalid username! User does not exist")
+            return redirect("/login/")
+
+        user = authenticate(request, username=username, password=password)
+        if user is None:
+            messages.error(request, "Invalid password")
+            return redirect("/login/")
+        else:
+            login(request, user)
+            return redirect("/recipes/")
+
+    return render(request, "login.html", context={"page": "User Login"})
+
+
+def logout_page(request):
+    logout(request)
+    return redirect("/login/")
 
 
 def register(request):
@@ -92,4 +118,4 @@ def register(request):
 
         return redirect("/login/")
 
-    return render(request, "register.html")
+    return render(request, "register.html", context={"page": "User Register"})
