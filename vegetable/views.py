@@ -59,3 +59,11 @@ def update_recipe(request, id):
 
     context = {"recipeData": queryset}
     return render(request, "update_recipe.html", context)
+
+
+def login(request):
+    return render(request, "login.html")
+
+
+def register(request):
+    return render(request, "register.html")
