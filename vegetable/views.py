@@ -1,5 +1,7 @@
 from django.shortcuts import render, redirect
 from .models import *
+from django.contrib.auth.models import User
+from django.contrib import messages
 
 
 # Create your views here.
@@ -66,4 +68,28 @@ def login(request):
 
 
 def register(request):
+    if request.method == "POST":
+        data = request.POST
+        first_name = data.get("first_name")
+        last_name = data.get("last_name")
+        username = data.get("username")
+        password = data.get("password")
+
+        user = User.objects.filter(username=username)
+
+        if user.exists():
+            messages.info(request, "Username already taken.")
+            return redirect("/register/")
+
+        user = User.objects.create(
+            first_name=first_name,
+            last_name=last_name,
+            username=username,
+        )
+        user.set_password(password)
+        user.save()
+        messages.success(request, "Account created Successfully!")
+
+        return redirect("/login/")
+
     return render(request, "register.html")

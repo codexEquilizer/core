@@ -6,20 +6,37 @@
     method="post"
     enctype="multipart/form-data"
   >
-    {%csrf_token%}
+    {%csrf_token%} {% if messages %}
+
+    <div class="alert alert-warning" role="alert">
+      {% for message in messages %} {{ message }} {% endfor %}
+    </div>
+    {% endif %}
+
     <h2>Register User</h2>
     <hr />
     <div class="mb-3">
       <label for="firstNameInputField" class="form-label">First Name</label>
-      <input type="text" class="form-control" id="firstNameInputField" />
+      <input
+        type="text"
+        class="form-control"
+        id="firstNameInputField"
+        name="first_name"
+      />
       <label for="lastNameInputField" class="form-label">Last Name</label>
-      <input type="text" class="form-control" id="lastNameInputField" />
+      <input
+        type="text"
+        class="form-control"
+        id="lastNameInputField"
+        name="last_name"
+      />
       <label for="exampleInputEmail1" class="form-label">Username</label>
       <input
         type="email"
         class="form-control"
         id="exampleInputEmail1"
         aria-describedby="emailHelp"
+        name="username"
       />
       <div id="emailHelp" class="form-text">
         We'll never share your credentials with anyone else.
@@ -27,7 +44,12 @@
     </div>
     <div class="mb-3">
       <label for="exampleInputPassword1" class="form-label">Password</label>
-      <input type="password" class="form-control" id="exampleInputPassword1" />
+      <input
+        type="password"
+        class="form-control"
+        id="exampleInputPassword1"
+        name="password"
+      />
     </div>
     <p>Already have a account? <a href="/login/">Login</a></p>
 
